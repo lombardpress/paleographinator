@@ -2,7 +2,9 @@
 
 How was a word written? Search for a word and see it in the hand of each manuscript and early printed book,
 codex by codex, in date order: a small Cappelli or Derolez for the SCTA's codices. A LombardPress viewer, and the
-rebuild of the 2017 [paleographinator](../paleographinator) on the SCTA lines API.
+rebuild of the 2017 Paleographinator on the SCTA lines API. It replaces the old app in the same repository
+(`lombardpress/paleographinator`; the old code is on the `legacy` branch) and at the same address,
+https://lombardpress.org/paleographinator/.
 
 It is also the worked example of the LombardPress principles (`../lbp-components/docs/principles.md`): the data
 comes from the SCTA, the general pieces from lbp-components, and only the layout is the app's own.
@@ -11,7 +13,7 @@ comes from the SCTA, the general pieces from lbp-components, and only the layout
 
 ```bash
 npm install        # links ../lbp-components/dist: build the library first (npm run build-library there)
-npm run dev        # http://localhost:5173/paleographinator2/
+npm run dev        # http://localhost:5173/paleographinator/
 npm test           # vitest
 npm run build      # type check, then dist/
 ```
@@ -21,6 +23,19 @@ of the library and doesn't notice the new build.
 
 The lines API is `https://scta.info/api/lines/v1` unless `VITE_LINES_API` says otherwise
 (e.g. `VITE_LINES_API=http://localhost:8010/api/lines/v1 npm run dev` for a local scta-api).
+
+## Deploy
+
+```bash
+npm run deploy     # tests, build, then publish dist/ to the gh-pages branch
+```
+
+GitHub Pages serves the `gh-pages` branch at https://lombardpress.org/paleographinator/ (the `base` in
+`vite.config.ts`). The build runs here, not in a GitHub workflow, because lbp-components is linked from
+`../lbp-components/dist`; once the library is a published package the build can move to GitHub Actions. Commit
+first: each deploy is labelled with the commit it was built from.
+
+`public/service-worker.js` exists only to remove the old app's service worker from returning visitors' browsers.
 
 ## How it works
 
@@ -65,5 +80,3 @@ bookmarked or cited. The default is manuscripts only; `type=book` or `type=all` 
   - Its stylesheet has global rules (Bootstrap, and an unscoped `.results`) that reach into the app; the app avoids
     the class name and sets its own base styles after it.
   - Its own `node_modules` has a second React; `vite.config.ts` dedupes it.
-- **Not deployed yet.** The plan is GitHub Pages at `lombardpress.org/paleographinator2/` (the `base` in
-  `vite.config.ts`), and later the old `/paleographinator` address.

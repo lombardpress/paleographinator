@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   plugins: [react()],
-  // Served from lombardpress.org/paleographinator2/ (GitHub Pages); `npm run dev` serves it at the same path.
-  base: '/paleographinator2/',
+  // Served from lombardpress.org/paleographinator/ (GitHub Pages); `npm run dev` serves it at the same path.
+  base: '/paleographinator/',
   resolve: {
     // lbp-components is linked from ../lbp-components/dist, whose own node_modules has another React:
     // one copy only, the app's.
