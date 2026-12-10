@@ -1,0 +1,110 @@
+/* The Paleographinator in the LombardPress look (lombardpress.org: verdigris, saffron, Bricolage Grotesque,
+   Instrument Serif, Inter). Loaded after lbp-components' stylesheet, which brings Bootstrap's global rules. */
+:root {
+  --ink: #12231f; --muted: #50625d; --paper: #f3f7f5; --card: #ffffff; --rule: #d6e2dd;
+  --green: #0f6b5f; --green-dark: #0a4a42; --gold: #f0b94d; --gold-soft: #fbe7b5;
+  --line-hit-mark: var(--gold-soft); --line-hit-hover: #e6f1ed; --line-hit-muted: var(--muted); --line-hit-focus: var(--green);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6efec; --muted: #9db2ab; --paper: #0e1715; --card: #16221f; --rule: #2a3a36;
+    --green: #4fb3a3; --green-dark: #8fd6ca; --gold-soft: #6a5320; --line-hit-hover: #1d2d29; }
+  .line-hit-image { filter: brightness(0.92); }
+}
+html, body { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; letter-spacing: -0.01em; }
+
+.app { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+
+.masthead { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-tile { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 5px;
+  background: var(--ink); color: var(--gold); font-family: 'Instrument Serif', serif; font-size: 1.3rem; }
+.masthead h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; margin: 1.2rem 0 0.3rem; }
+.lede { max-width: 42rem; color: var(--muted); font-size: 1.1rem; margin: 0 0 1rem; }
+.lede em { font-family: 'Instrument Serif', serif; font-size: 1.25em; color: var(--green); }
+.search { display: flex; gap: 0.5rem; max-width: 36rem; }
+.search input { flex: 1; min-width: 0; height: 2.8rem; padding: 0 0.9rem; font: inherit; font-size: 1.1rem;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--ink); }
+.search input:focus { outline: 2px solid var(--green); border-color: transparent; }
+.search button, .codex-row-pager button, .codex-row-page-bar button {
+  font: inherit; font-weight: 600; border-radius: 8px; cursor: pointer; }
+.search button { padding: 0 1.3rem; background: var(--gold); color: #1d1503; border: 0; }
+.search button:hover { filter: brightness(0.95); }
+.examples { color: var(--muted); margin: 0.7rem 0 0; }
+button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--green); text-decoration: underline;
+  cursor: pointer; font-family: 'Instrument Serif', serif; font-size: 1.15em; font-style: italic; }
+
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.filters { position: sticky; top: 1rem; display: grid; gap: 1.1rem; font-size: 0.92rem; }
+@media (max-width: 760px) { .filters { position: static; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
+.filters fieldset { border: 0; margin: 0; padding: 0; }
+.filters legend { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.4rem; float: none; width: auto; }
+.filters label { display: flex; align-items: center; gap: 0.45rem; padding: 0.12rem 0; cursor: pointer; }
+.filters label.empty { color: var(--muted); opacity: 0.6; }
+.filters .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.82rem; }
+.filters input[type="radio"], .filters input[type="checkbox"] { accent-color: var(--green); }
+.years { display: flex; align-items: center; gap: 0.35rem; }
+.years input { width: 5rem; padding: 0.3rem 0.4rem; font: inherit; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--card); color: var(--ink); }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 0.35rem 0 0; }
+
+.status { color: var(--muted); margin: 0 0 1rem; }
+.status strong { color: var(--ink); }
+.error, .row-error { color: #a3361f; }
+
+.century h2 { font-size: 1.5rem; margin: 1.6rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--gold);
+  display: flex; align-items: baseline; gap: 0.6rem; }
+.century h2 span { font: 400 0.85rem Inter, sans-serif; color: var(--muted); }
+.century:first-of-type h2 { margin-top: 0; }
+
+.codex-row { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem 1rem;
+  margin-bottom: 0.9rem; }
+.codex-row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem;
+  margin-bottom: 0.7rem; }
+.codex-row-head h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+.codex-row-head h3 a { color: var(--ink); text-decoration: none; }
+.codex-row-head h3 a:hover { color: var(--green); text-decoration: underline; }
+.codex-row-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.8rem; }
+.codex-row-meta span { padding: 0.08rem 0.5rem; border-radius: 999px; background: var(--paper); color: var(--muted); }
+.codex-row-meta .codex-date { background: var(--green); color: #fff; font-weight: 600; }
+.codex-row-meta .codex-hits { background: transparent; }
+
+.codex-row-hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.codex-row-hits li { min-width: 0; border-radius: 6px; padding: 0.3rem; }
+.codex-row-hits li.open { outline: 2px solid var(--gold); }
+
+.row-placeholder { min-height: 4.5rem; color: var(--muted); font-size: 0.85rem; }
+
+.codex-row-pager { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; font-size: 0.85rem; color: var(--muted); }
+.codex-row-pager button, .codex-row-page-bar button { padding: 0.2rem 0.7rem; background: var(--card); color: var(--green);
+  border: 1px solid var(--rule); font-size: 0.85rem; }
+.codex-row-pager button:disabled { opacity: 0.4; cursor: default; }
+.codex-row-page { margin-top: 0.9rem; border-top: 1px solid var(--rule); padding-top: 0.7rem; overflow-x: auto; }
+.codex-row-page-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;
+  font-size: 0.85rem; color: var(--muted); }
+
+.foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
+
+/* The two views. Lines (default): each line as wide as the row, to read the hand. Overview: five side by side. */
+.view-switch { float: right; display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.view-switch button { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.8rem; border: 0;
+  background: var(--card); color: var(--muted); cursor: pointer; }
+.view-switch button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.status code { font-size: 0.85em; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.3rem; }
+
+.view-lines .codex-row-hits { grid-template-columns: 1fr; gap: 0.6rem; }
+.view-lines .codex-row-hits li { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.view-lines .codex-row-hits li:last-child { border-bottom: 0; }
+/* the image as wide as the row, and the text spread under it word by word (LineHit's fitText) */
+.view-lines .line-hit-fit { display: block; }
+.view-lines .line-hit-image { width: 100%; }
+.view-lines .line-hit-text-fit { margin-top: 0.15rem; }
+.view-grid .codex-row-hits .line-hit-text { font-size: 0.85rem; }
