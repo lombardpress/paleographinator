@@ -3,7 +3,7 @@
 // the reader actually reaches.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImageSurface, LineHit, useLineSearch } from 'lbp-components';
-import type { LineSearchHit, Term } from 'lbp-components';
+import type { LineSearchHit, LineWordSelection, Term } from 'lbp-components';
 import type { Row } from './arrange';
 import type { View } from './query';
 
@@ -15,6 +15,8 @@ interface Props {
   terms: Term[];
   view: View;
   apiBase: string;
+  /** Words picked in a line's text (select some, or click one). */
+  onSelectWords?: (selection: LineWordSelection) => void;
 }
 
 /** True once the element has come within a screen of the viewport (and stays true). */
@@ -33,7 +35,7 @@ const useNearScreen = <T extends Element>() => {
   return [ref, near] as const;
 };
 
-export const CodexRow = ({ row, q, terms, view, apiBase }: Props) => {
+export const CodexRow = ({ row, q, terms, view, apiBase, onSelectWords }: Props) => {
   const { codex, hits } = row;
   const [ref, near] = useNearScreen<HTMLElement>();
   const [offset, setOffset] = useState(0);
@@ -70,7 +72,8 @@ export const CodexRow = ({ row, q, terms, view, apiBase }: Props) => {
           {shown.map((hit) => (
             <li key={hit.id} className={open?.id === hit.id ? 'open' : undefined}>
               <LineHit hit={hit} terms={terms} showId={view === 'lines'} fitText={view === 'lines'} markOnImage
-                       onSelect={(h) => setOpen(open?.id === h.id ? null : h)} />
+                       onSelect={(h) => setOpen(open?.id === h.id ? null : h)}
+                       onSelectWords={onSelectWords} apiBase={apiBase} />
             </li>
           ))}
         </ol>

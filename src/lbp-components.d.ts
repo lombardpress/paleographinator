@@ -36,10 +36,19 @@ declare module 'lbp-components' {
   export function queryTerms(q: string): Term[];
   export function useLineSearch(q: string, options?: LineSearchOptions, apiBase?: string, enabled?: boolean): LineSearchState;
 
+  export interface WordSegment { paragraph: string; witness: string; first: number; last: number; id: string }
+  export interface LineWordSelection {
+    hit: LineSearchHit; text: string; tokens: [number, number]; segments: WordSegment[]; exact: boolean;
+    rect: DOMRect | null;
+  }
   export const LineHit: ComponentType<{
     hit: LineSearchHit; query?: string; terms?: Term[]; codexTitle?: string; showId?: boolean;
     onSelect?: (hit: LineSearchHit) => void; fitText?: boolean; markOnImage?: boolean;
+    onSelectWords?: (selection: LineWordSelection) => void; apiBase?: string;
   }>;
+  export function isWord(token: string): boolean;
+  /** Opens the GitHub editor at the line of the paragraph's transcription file where the word is. */
+  export function goToGitHubEdit(transcription: string, word: string, paragraph: string): void;
   export const ImageSurface: ComponentType<{
     surfaceId: string; lineFocusId?: string; view?: 'page' | 'lines'; width?: number; apiBase?: string;
     zoom?: 'click' | 'always' | 'none';

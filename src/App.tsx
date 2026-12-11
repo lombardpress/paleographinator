@@ -1,10 +1,11 @@
 // The Paleographinator: search a word, see how each codex wrote it, codices in date order.
 // From lbp-components: the line search (useLineSearch), each line (LineHit), the page (ImageSurface).
 // The app's own: the URL state, the filters, and laying codices out by century (arrange.ts).
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_LINES_API, getCodices, queryTerms, useLineSearch } from 'lbp-components';
-import type { CodexSummary } from 'lbp-components';
+import type { CodexSummary, LineWordSelection } from 'lbp-components';
 import { CodexRow } from './CodexRow';
+import { WordMenu } from './WordMenu';
 import { arrange } from './arrange';
 import { Search, TypeChoice, View, apiFilters, apiQuery, readSearch, writeSearch } from './query';
 
@@ -21,6 +22,10 @@ export const App = () => {
   const [input, setInput] = useState(search.q);
   const [codices, setCodices] = useState<CodexSummary[] | null>(null);
   const [codicesError, setCodicesError] = useState<string | null>(null);
+  // words picked in a line: one menu at a time, closed when the search changes
+  const [picked, setPicked] = useState<LineWordSelection | null>(null);
+  const closeMenu = useCallback(() => setPicked(null), []);
+  useEffect(() => setPicked(null), [search]);
 
   // keep the URL in step, and follow Back and Forward
   const go = (next: Search) => {
@@ -143,12 +148,15 @@ export const App = () => {
             <section key={s.key} className="century">
               <h2>{s.title} <span>{s.rows.length} {s.rows.length === 1 ? 'codex' : 'codices'}</span></h2>
               {s.rows.map((row) => (
-                <CodexRow key={row.codex.codex} row={row} q={q} terms={terms} view={search.view} apiBase={API} />
+                <CodexRow key={row.codex.codex} row={row} q={q} terms={terms} view={search.view} apiBase={API}
+                          onSelectWords={setPicked} />
               ))}
             </section>
           ))}
         </main>
       </div>
+
+      {picked && <WordMenu selection={picked} onClose={closeMenu} />}
 
       <footer className="foot">
         A <a href="https://lombardpress.org/">LombardPress</a> viewer. Lines, images and dates from the{' '}

@@ -108,3 +108,21 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .view-lines .line-hit-image { width: 100%; }
 .view-lines .line-hit-text-fit { margin-top: 0.15rem; }
 .view-grid .codex-row-hits .line-hit-text { font-size: 0.85rem; }
+
+/* The menu for picked words (WordMenu): below the words, above everything. */
+.word-menu { position: absolute; z-index: 50; background: var(--card); color: var(--ink); border: 1px solid var(--rule);
+             border-radius: 10px; box-shadow: 0 12px 32px rgba(18, 35, 31, 0.18); padding: 12px 14px 14px; font-size: 14px; }
+.word-menu:focus { outline: none; }
+.word-menu-head { display: flex; align-items: flex-start; gap: 8px; }
+.word-menu-head q { flex: 1; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.3; }
+.word-menu-close { border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.word-menu-where { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+.word-menu-note { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.word-menu-segment { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+.word-menu-id { display: flex; align-items: center; gap: 8px; }
+.word-menu-id code { flex: 1; font-size: 12.5px; overflow-wrap: anywhere; color: var(--green-dark); }
+.word-menu-id button, .word-menu-actions button { border: 1px solid var(--rule); background: none; color: var(--green);
+             border-radius: 6px; padding: 2px 8px; font: inherit; font-size: 13px; cursor: pointer; }
+.word-menu-actions { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; align-items: center; }
+.word-menu-actions a { color: var(--green); font-weight: 600; }
+.word-menu-actions button { border: 0; padding: 0; font-weight: 600; }
