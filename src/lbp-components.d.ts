@@ -38,17 +38,20 @@ declare module 'lbp-components' {
 
   export interface WordSegment { paragraph: string; witness: string; first: number; last: number; id: string }
   export interface LineWordSelection {
-    hit: LineSearchHit; text: string; tokens: [number, number]; segments: WordSegment[]; exact: boolean;
+    hit: LineSearchHit; line: string; text: string; tokens: [number, number]; segments: WordSegment[]; exact: boolean;
     rect: DOMRect | null;
   }
+  export type RangeAction = 'open' | 'readingRoom' | 'link' | 'edit' | 'cite' | 'image' | 'comments' | 'dictionary';
+  /** The library's text menu (RangeMenu) for words picked in a line, under the words. */
+  export const LineWordsToolTip: ComponentType<{
+    selection: Omit<LineWordSelection, 'hit'> | null; actions?: RangeAction[];
+    handleChangeInfo?: (resourceid: string) => void; handleChangeDictInfo?: (word: string) => void; onClose?: () => void;
+  }>;
   export const LineHit: ComponentType<{
     hit: LineSearchHit; query?: string; terms?: Term[]; codexTitle?: string; showId?: boolean;
     onSelect?: (hit: LineSearchHit) => void; fitText?: boolean; markOnImage?: boolean;
     onSelectWords?: (selection: LineWordSelection) => void; apiBase?: string;
   }>;
-  export function isWord(token: string): boolean;
-  /** Opens the GitHub editor at the line of the paragraph's transcription file where the word is. */
-  export function goToGitHubEdit(transcription: string, word: string, paragraph: string): void;
   export const ImageSurface: ComponentType<{
     surfaceId: string; lineFocusId?: string; view?: 'page' | 'lines'; width?: number; apiBase?: string;
     zoom?: 'click' | 'always' | 'none';

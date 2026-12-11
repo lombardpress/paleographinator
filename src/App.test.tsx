@@ -13,6 +13,7 @@ vi.mock('lbp-components', () => ({
       place: null, pages: 1, lines: 1, matched: 1 },
   ],
   queryTerms: () => [],
+  LineWordsToolTip: () => null,
   useLineSearch: (q: string, options: Record<string, unknown> = {}, _api?: string, enabled = true) => {
     searches.push({ q, options, enabled });
     if (!q || !enabled) return { response: null, error: null, loading: false };

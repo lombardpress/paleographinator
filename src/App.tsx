@@ -2,14 +2,14 @@
 // From lbp-components: the line search (useLineSearch), each line (LineHit), the page (ImageSurface).
 // The app's own: the URL state, the filters, and laying codices out by century (arrange.ts).
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { DEFAULT_LINES_API, getCodices, queryTerms, useLineSearch } from 'lbp-components';
-import type { CodexSummary, LineWordSelection } from 'lbp-components';
+import { DEFAULT_LINES_API, LineWordsToolTip, getCodices, queryTerms, useLineSearch } from 'lbp-components';
+import type { CodexSummary, LineWordSelection, RangeAction } from 'lbp-components';
 import { CodexRow } from './CodexRow';
-import { WordMenu } from './WordMenu';
 import { arrange } from './arrange';
 import { Search, TypeChoice, View, apiFilters, apiQuery, readSearch, writeSearch } from './query';
 
 const API: string = import.meta.env.VITE_LINES_API || DEFAULT_LINES_API;
+const MENU_ACTIONS: RangeAction[] = ['readingRoom', 'edit', 'cite'];
 
 // The regions of the cdf-schema date-and-place convention.
 export const REGIONS = ['France', 'Italy', 'Iberia', 'German lands', 'Switzerland', 'Low Countries', 'British Isles',
@@ -156,7 +156,9 @@ export const App = () => {
         </main>
       </div>
 
-      {picked && <WordMenu selection={picked} onClose={closeMenu} />}
+      {/* the library's text menu: here, reading the words in the Reading Room, editing them, citing them (the line's
+          image is already on the page; comments stay out until that feature is reworked) */}
+      <LineWordsToolTip selection={picked} actions={MENU_ACTIONS} onClose={closeMenu} />
 
       <footer className="foot">
         A <a href="https://lombardpress.org/">LombardPress</a> viewer. Lines, images and dates from the{' '}
