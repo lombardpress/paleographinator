@@ -1,11 +1,15 @@
 /* The Paleographinator in the LombardPress look (lombardpress.org: verdigris, saffron, Bricolage Grotesque,
-   Instrument Serif, Inter). Loaded after lbp-components' stylesheet, which brings Bootstrap's global rules. */
+   Instrument Serif, Inter). Loaded after lbp-components' stylesheet. */
 :root {
   --ink: #12231f; --muted: #50625d; --paper: #f3f7f5; --card: #ffffff; --rule: #d6e2dd;
   --green: #0f6b5f; --green-dark: #0a4a42; --gold: #f0b94d; --gold-soft: #fbe7b5;
   --range-menu-card: var(--card); --range-menu-ink: var(--ink); --range-menu-muted: var(--muted);
   --range-menu-rule: var(--rule); --range-menu-accent: var(--green); --range-menu-accent-dark: var(--green-dark);
   --lines-text-hover: var(--line-hit-hover); --lines-text-focus: #fde8e8;
+  /* lbp-components' design tokens (its buttons, menus and fields), in this app's colors, light and dark */
+  --lbp-primary: var(--green); --lbp-primary-strong: var(--green-dark); --lbp-primary-tint: var(--line-hit-hover);
+  --lbp-ink: var(--ink); --lbp-muted: var(--muted); --lbp-surface-raised: var(--card); --lbp-border: var(--rule);
+  --lbp-font-ui: Inter, system-ui, sans-serif;
   --line-hit-mark: var(--gold-soft); --line-hit-hover: #e6f1ed; --line-hit-muted: var(--muted); --line-hit-focus: var(--green);
 }
 @media (prefers-color-scheme: dark) {
@@ -14,11 +18,13 @@
     --lines-text-focus: #4a2a2c; }
   .line-hit-image { filter: brightness(0.92); }
 }
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select { margin: 0; }
 html, body { background: var(--paper); color: var(--ink); }
 body { margin: 0; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
 a { color: var(--green); }
 a:hover { color: var(--green-dark); }
-h1, h2, h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Inter, sans-serif; letter-spacing: -0.01em; line-height: 1.2; }
 
 .app { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 
@@ -63,7 +69,7 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .status strong { color: var(--ink); }
 .error, .row-error { color: #a3361f; }
 
-.century h2 { font-size: 1.5rem; margin: 1.6rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--gold);
+.century h2 { font-size: 1.5rem; font-weight: 500; margin: 1.6rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--gold);
   display: flex; align-items: baseline; gap: 0.6rem; }
 .century h2 span { font: 400 0.85rem Inter, sans-serif; color: var(--muted); }
 .century:first-of-type h2 { margin-top: 0; }

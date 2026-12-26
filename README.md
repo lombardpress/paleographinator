@@ -74,9 +74,8 @@ bookmarked or cited. The default is manuscripts only; `type=book` or `type=all` 
   - It ships no TypeScript declarations; `src/lbp-components.d.ts` copies the types this app uses.
   - Its `package.json` doesn't export `style.css`; `vite.config.ts` aliases it.
   - It doesn't tree-shake: the library's build is one pre-bundled chunk with its dependencies inside, so an app
-    that imports a single constant still gets about 3.7 MB (measured December 2026), and its CSS is one file of
-    1.75 MB. Fixing it means building one file per module (`preserveModules`), leaving the dependencies out of
+    that imports a single constant still gets about 3.7 MB (measured December 2026), and its CSS is one file
+    (26 KB since Font Awesome and Bootstrap were removed). Fixing it means building one file per module (`preserveModules`), leaving the dependencies out of
     the bundle, marking `"sideEffects"`, and CSS per component.
-  - Its stylesheet has global rules (Bootstrap, and an unscoped `.results`) that reach into the app; the app avoids
-    the class name and sets its own base styles after it.
+  - Its stylesheet has an unscoped `.results` rule that reaches into the app; the app avoids the class name.
   - Its own `node_modules` has a second React; `vite.config.ts` dedupes it.
